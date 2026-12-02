@@ -1,0 +1,32 @@
+{
+  "name": "muse-deck",
+  "version": "0.1.0",
+  "description": "Muse (muse.ai) を3ペインで並べて表示する小さなデスクトップアプリ",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win zip"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ai.muse.deck",
+    "productName": "muse-deck",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "package.json"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        "zip"
+      ]
+    }
+  }
+}
