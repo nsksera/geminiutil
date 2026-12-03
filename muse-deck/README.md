@@ -78,11 +78,11 @@ cd muse-deck
 - 実行すると確認のうえで `%APPDATA%\muse-deck`（設定・ログイン状態・キャッシュ）を削除します
 - 続けてアプリ本体（bat のあるフォルダごと）の削除も選べます
 - muse-deck が起動中の場合は終了を促して止まります
-- bat は Shift_JIS で書かれているため、この GitHub フォルダには含めていません（配布 zip にのみ同梱）
+- bat は Shift_JIS で書かれています（文字化け防止のため編集時は注意）
 
 ## アイコンについて（v0.1.2〜）
 
-- 原画は `icon.png`、Windows 用に複数サイズを収めた `icon.ico` を同梱しています（この2ファイルはバイナリのため GitHub のこのフォルダには入っていません。配布 zip には含まれます）
+- 原画は `icon.png`、Windows 用に複数サイズを収めた `icon.ico` を同梱しています（配布 zip にも含まれます）
 - ウィンドウ／タスクバーのアイコンは `main.js` の `BrowserWindow` の `icon` 指定（icon.png）で表示されます
 - **exe 本体のアイコン**は注意点があります: electron-builder の exe 書き換え（signAndEditExecutable）には Linux 上だと wine が必要で使えないため、ビルド後に LIEF（Python）で exe の RT_ICON / RT_GROUP_ICON リソースを icon.ico のフレームに差し替えてから zip し直しています。差し替え済みかどうかは、exe 内に 256px フレームの PNG バイト列が含まれるかで検証できます
 
