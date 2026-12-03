@@ -13,6 +13,7 @@ const PANE_COUNT = 3;
 // それ以外の外部ドメインへの画面遷移・新規ウィンドウは既定ブラウザで開く。
 const NAV_ALLOW_SUFFIXES = [
   'muse.ai',
+  'meta.com',
   'accounts.google.com',
   'appleid.apple.com',
 ];
