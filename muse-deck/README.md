@@ -71,6 +71,12 @@ cd muse-deck
 - ペイン数は3固定です（MVP）
 - 外部ドメインの扱い: リンクや画面遷移が muse.ai 以外の場合は既定ブラウザで開きます。ただしログインに使う認証ドメイン（Google / Apple のサインイン）はペイン内で開けるようにしています
 
+## アイコンについて（v0.1.2〜）
+
+- 原画は `icon.png`、Windows 用に複数サイズを収めた `icon.ico` を同梱しています（この2ファイルはバイナリのため GitHub のこのフォルダには入っていません。配布 zip には含まれます）
+- ウィンドウ／タスクバーのアイコンは `main.js` の `BrowserWindow` の `icon` 指定（icon.png）で表示されます
+- **exe 本体のアイコン**は注意点があります: electron-builder の exe 書き換え（signAndEditExecutable）には Linux 上だと wine が必要で使えないため、ビルド後に LIEF（Python）で exe の RT_ICON / RT_GROUP_ICON リソースを icon.ico のフレームに差し替えてから zip し直しています。差し替え済みかどうかは、exe 内に 256px フレームの PNG バイト列が含まれるかで検証できます
+
 ## 開発メモ
 
 - 構成: `main.js`（ウィンドウ・ペイン配置・設定・メニュー）、`preload.js`、`index.html` + `renderer.js`（ドラッグ用ハンドルの表示と操作）

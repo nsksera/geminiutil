@@ -1,6 +1,6 @@
 {
   "name": "muse-deck",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Muse (muse.ai) を3ペインで並べて表示する小さなデスクトップアプリ",
   "main": "main.js",
   "private": true,
@@ -20,9 +20,11 @@
       "preload.js",
       "index.html",
       "renderer.js",
-      "package.json"
+      "package.json",
+      "icon.png"
     ],
     "win": {
+      "icon": "icon.ico",
       "signAndEditExecutable": false,
       "target": [
         "zip"

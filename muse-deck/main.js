@@ -162,6 +162,7 @@ function createWindow() {
     width: config.window.width,
     height: config.window.height,
     title: APP_NAME,
+    icon: path.join(__dirname, 'icon.png'),
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
