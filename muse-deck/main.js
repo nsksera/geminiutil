@@ -108,18 +108,61 @@ function layout() {
   win.webContents.send('deck:ratios', config.ratios);
 }
 
-function buildContextMenu(view) {
+function buildContextMenu(wc) {
   return Menu.buildFromTemplate([
-    { label: '再読み込み', click: () => view.webContents.reload() },
+    { label: '戻る', enabled: wc.navigationHistory.canGoBack(),
+      click: () => wc.navigationHistory.goBack() },
+    { label: '再読み込み', click: () => wc.reload() },
+    { label: 'ホーム（muse.ai）に戻る', click: () => wc.loadURL(HOME_URL).catch(() => {}) },
     { type: 'separator' },
     { role: 'copy', label: 'コピー' },
     { role: 'paste', label: '貼り付け' },
     { role: 'selectAll', label: 'すべて選択' },
     { type: 'separator' },
     { label: 'このペインのURLをconfig.json用にコピー', click: () => {
-        require('electron').clipboard.writeText(view.webContents.getURL());
+        require('electron').clipboard.writeText(wc.getURL());
       } },
   ]);
+}
+
+// ペイン・ポップアップ共通のガード（右クリックメニュー／新規ウィンドウ／画面遷移）
+function attachGuards(wc) {
+  wc.on('context-menu', () => buildContextMenu(wc).popup());
+
+  // target=_blank などの新規ウィンドウ要求:
+  // 許可ドメインは別ウィンドウ（ポップアップ）で開き、ペインの中身は置き換えない。
+  // 承認ダイアログ等が window.close() で自分を閉じられるよう、Electron標準の生成に任せる。
+  // それ以外は既定ブラウザへ。
+  wc.setWindowOpenHandler(({ url }) => {
+    if (isAllowedInPane(url)) {
+      return {
+        action: 'allow',
+        overrideBrowserWindowOptions: {
+          width: 640,
+          height: 800,
+          autoHideMenuBar: true,
+          webPreferences: {
+            partition: 'persist:muse',
+            contextIsolation: true,
+            sandbox: true,
+          },
+        },
+      };
+    }
+    openExternal(url);
+    return { action: 'deny' };
+  });
+
+  // ポップアップ側にも同じガードを付ける
+  wc.on('did-create-window', (child) => attachGuards(child.webContents));
+
+  // 画面遷移: 許可ドメイン以外へは既定ブラウザで開いて遷移を止める
+  wc.on('will-navigate', (event, url) => {
+    if (!isAllowedInPane(url)) {
+      event.preventDefault();
+      openExternal(url);
+    }
+  });
 }
 
 function createPane(index) {
@@ -133,25 +176,7 @@ function createPane(index) {
   const wc = view.webContents;
 
   wc.on('focus', () => { activeView = view; });
-  wc.on('context-menu', () => buildContextMenu(view).popup());
-
-  // target=_blank などの新規ウィンドウ要求: muse.ai 内はペインで開き直し、それ以外は既定ブラウザ
-  wc.setWindowOpenHandler(({ url }) => {
-    if (isAllowedInPane(url)) {
-      wc.loadURL(url).catch(() => {});
-    } else {
-      openExternal(url);
-    }
-    return { action: 'deny' };
-  });
-
-  // ペイン内での画面遷移: 許可ドメイン以外へは既定ブラウザで開いて遷移を止める
-  wc.on('will-navigate', (event, url) => {
-    if (!isAllowedInPane(url)) {
-      event.preventDefault();
-      openExternal(url);
-    }
-  });
+  attachGuards(wc);
 
   wc.loadURL(config.panes[index].url).catch((err) => console.error('loadURL failed:', err));
   return view;
