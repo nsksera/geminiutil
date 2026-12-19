@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>x-download ブックマークレット登録</title>
+<style>
+body{font-family:"Yu Gothic UI",sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.8;color:#222}
+a.bm{display:inline-block;background:#1d9bf0;color:#fff;font-weight:bold;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:18px}
+code{background:#f0f0f0;padding:2px 6px;border-radius:4px;word-break:break-all}
+pre{background:#f6f6f6;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;font-size:12px}
+.note{color:#555;font-size:14px}
+</style>
+</head>
+<body>
+<h1>x-download ブックマークレット</h1>
+<p>下の青いボタンを、Chromeの<strong>ブックマークバーへドラッグ＆ドロップ</strong>してください。</p>
+<p><a class="bm" href="javascript:(function(){var u=location.href;if(!/^https:\/\/(www\.)?(x\.com|twitter\.com)\/[A-Za-z0-9_]+\/status\/\d+/.test(u)){alert('Xの投稿ページで実行してください');return;}location.href='xdownload://download?url='+encodeURIComponent(u);})();">X保存</a></p>
+<p class="note">ブックマークバーが表示されていない場合は、Chromeで Ctrl+Shift+B を押すと表示されます。</p>
+
+<h2>使い方</h2>
+<ol>
+<li>Xで保存したい投稿を開く（投稿ページのURLになっている状態）</li>
+<li>ブックマークバーの「X保存」をクリック</li>
+<li>初回だけ「xdownload を開きますか？」のような確認が出たら許可する（「常に許可」にチェックできれば次回から出ません）</li>
+<li>ダウンロードが始まり、終わると保存先フォルダ（Downloads\x-media）が開きます</li>
+<li>あとはTelegramの非公開チャンネルへ「ファイルとして」ドラッグ＆ドロップ</li>
+</ol>
+
+<h2>ドラッグできない場合</h2>
+<p>ブックマークバーで右クリック →「ページを追加」→ 名前を「X保存」、URL欄に下の1行を貼り付けて保存してください。</p>
+<pre>javascript:(function(){var u=location.href;if(!/^https:\/\/(www\.)?(x\.com|twitter\.com)\/[A-Za-z0-9_]+\/status\/\d+/.test(u)){alert('Xの投稿ページで実行してください');return;}location.href='xdownload://download?url='+encodeURIComponent(u);})();</pre>
+
+<p class="note">投稿ページ以外で押すと警告が出て何も起きません。ダウンロードに失敗した場合は、開いたウィンドウにクッキーの再エクスポート手順が表示されます。</p>
+</body>
+</html>
